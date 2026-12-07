@@ -4,367 +4,1170 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>豆包 TTS 声音库</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161614'/%3E%3Crect x='7' y='13' width='2.6' height='6' rx='1.3' fill='%23F6F5F0'/%3E%3Crect x='11.8' y='9' width='2.6' height='14' rx='1.3' fill='%23DC4B28'/%3E%3Crect x='16.6' y='6.5' width='2.6' height='19' rx='1.3' fill='%23F6F5F0'/%3E%3Crect x='21.4' y='11' width='2.6' height='10' rx='1.3' fill='%23F6F5F0'/%3E%3C/svg%3E">
+<script>
+  // Prevent theme flash before first paint
+  (function () {
+    try {
+      var saved = localStorage.getItem("doubao-tts-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) {}
+  })();
+</script>
 <style>
   :root {
-    --bg: #0f1117;
-    --surface: #1a1d27;
-    --surface2: #22263a;
-    --border: #2e3350;
-    --accent: #6c63ff;
-    --accent2: #ff6584;
-    --text: #e8eaf6;
-    --text-muted: #7b83b0;
-    --male: #4fc3f7;
-    --female: #f48fb1;
-    --young: #81c784;
-    --mature: #ffb74d;
-    --radius: 12px;
-    --card-w: 200px;
+    --bg: #F6F5F0;
+    --bg-glass: rgba(246, 245, 240, 0.84);
+    --surface: #FFFFFF;
+    --surface-subtle: #EFEDE7;
+    --surface-subtle-hover: #E7E4DC;
+    --border: rgba(22, 22, 20, 0.085);
+    --border-strong: rgba(22, 22, 20, 0.16);
+    --ink: #161614;
+    --ink-secondary: #62605A;
+    --ink-muted: #939088;
+    --accent: #DC4B28;
+    --accent-soft: rgba(220, 75, 40, 0.10);
+    --accent-ring: rgba(220, 75, 40, 0.24);
+    --success: #248252;
+    --success-soft: rgba(36, 130, 82, 0.11);
+    --female-dot: #C96478;
+    --male-dot: #4779B5;
+    --star: #D98A1B;
+    --play-bg: #F0EEE8;
+    --play-ink: #161614;
+    --play-hover-bg: #161614;
+    --play-hover-ink: #FFFFFF;
+    --shadow-sm: 0 1px 2px rgba(22, 22, 20, 0.045);
+    --shadow-card: 0 1px 2px rgba(22, 22, 20, 0.035), 0 0 0 1px var(--border);
+    --shadow-card-hover: 0 10px 26px -10px rgba(22, 22, 20, 0.11), 0 2px 6px -2px rgba(22, 22, 20, 0.04), 0 0 0 1px var(--border-strong);
+    --shadow-playing: 0 12px 30px -10px rgba(220, 75, 40, 0.20), 0 2px 8px -2px rgba(22, 22, 20, 0.05), 0 0 0 1.5px var(--accent);
+    --shadow-seg: 0 1px 3px rgba(22, 22, 20, 0.08), 0 0 0 0.5px rgba(22, 22, 20, 0.05);
+    --ambient: radial-gradient(ellipse 75% 320px at 50% -100px, rgba(220, 75, 40, 0.055), transparent 72%);
+    --radius-card: 14px;
+    --radius-control: 10px;
+    --container: 1264px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [data-theme="dark"] {
+    --bg: #0C0C0E;
+    --bg-glass: rgba(12, 12, 14, 0.86);
+    --surface: #141417;
+    --surface-subtle: #1C1C22;
+    --surface-subtle-hover: #25252D;
+    --border: rgba(255, 255, 255, 0.095);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --ink: #F4F3EE;
+    --ink-secondary: #AEACA4;
+    --ink-muted: #828078;
+    --accent: #F06542;
+    --accent-soft: rgba(240, 101, 66, 0.16);
+    --accent-ring: rgba(240, 101, 66, 0.30);
+    --success: #4AC282;
+    --success-soft: rgba(74, 194, 130, 0.15);
+    --female-dot: #E6899B;
+    --male-dot: #76A7DE;
+    --star: #EDAE40;
+    --play-bg: #202027;
+    --play-ink: #F4F3EE;
+    --play-hover-bg: #F4F3EE;
+    --play-hover-ink: #0C0C0E;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24), 0 0 0 1px var(--border);
+    --shadow-card-hover: 0 14px 32px -10px rgba(0, 0, 0, 0.62), 0 0 0 1px var(--border-strong);
+    --shadow-playing: 0 14px 34px -10px rgba(240, 101, 66, 0.26), 0 0 0 1.5px var(--accent);
+    --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+    --ambient: radial-gradient(ellipse 75% 320px at 50% -100px, rgba(240, 101, 66, 0.085), transparent 72%);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    background-image: var(--ambient);
+    background-repeat: no-repeat;
+    color: var(--ink);
     min-height: 100vh;
+    line-height: 1.5;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  header {
-    background: linear-gradient(135deg, #1a1d27 0%, #12142a 100%);
-    border-bottom: 1px solid var(--border);
-    padding: 24px 32px 20px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(12px);
+  button, input {
+    font-family: inherit;
+    color: inherit;
   }
 
-  .header-top {
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ── Container ─────────────────────────────────────────── */
+  .wrap {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ── Editorial Masthead ────────────────────────────────── */
+  .masthead {
+    padding: 36px 0 22px;
+  }
+
+  .masthead-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 16px;
+    gap: 15px;
   }
 
-  .logo {
-    width: 36px;
-    height: 36px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border-radius: 10px;
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: var(--bg);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
     flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.25s ease, transform 0.2s ease;
+  }
+
+  .brand-mark:hover {
+    transform: translateY(-1px);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .brand-title-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
   }
 
   h1 {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
   }
 
-  .count-badge {
-    margin-left: auto;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    padding: 4px 12px;
-    border-radius: 20px;
+  .version-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: 999px;
+    line-height: 1.4;
+  }
+
+  .brand-sub {
     font-size: 13px;
-    color: var(--text-muted);
+    color: var(--ink-secondary);
+    letter-spacing: 0.005em;
   }
 
-  .count-badge span { color: var(--accent); font-weight: 600; }
-
-  .controls {
+  .masthead-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
     align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
-  .search-wrap {
-    flex: 1;
-    min-width: 180px;
-    max-width: 320px;
+  .util-btn {
+    height: 36px;
+    padding: 0 13px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, transform 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .util-btn:hover {
+    color: var(--ink);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+
+  .util-btn:active {
+    transform: translateY(0);
+  }
+
+  .util-btn.icon-only {
+    width: 36px;
+    padding: 0;
+  }
+
+  .theme-icon-sun { display: none; }
+  .theme-icon-moon { display: block; }
+  [data-theme="dark"] .theme-icon-sun { display: block; }
+  [data-theme="dark"] .theme-icon-moon { display: none; }
+
+  /* ── Sticky Filter Toolbar ─────────────────────────────── */
+  .toolbar-sentinel {
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    padding: 12px 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, background-color 0.25s ease;
+  }
+
+  .toolbar.stuck {
+    border-bottom-color: var(--border);
+  }
+
+  .toolbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Search input */
+  .search-box {
     position: relative;
+    flex: 1 1 220px;
+    max-width: 340px;
+    min-width: 190px;
   }
 
-  .search-wrap svg {
+  .search-icon {
     position: absolute;
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--text-muted);
+    color: var(--ink-muted);
     pointer-events: none;
+    transition: color 0.15s ease;
   }
 
-  input[type="search"] {
+  .search-box:focus-within .search-icon {
+    color: var(--ink);
+  }
+
+  .search-input {
     width: 100%;
-    background: var(--surface2);
+    height: 36px;
+    padding: 0 34px 0 36px;
+    border-radius: var(--radius-control);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 12px 8px 36px;
-    color: var(--text);
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s;
+    background: var(--surface);
+    font-size: 13.5px;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.25s ease;
+    appearance: none;
+    -webkit-appearance: none;
   }
 
-  input[type="search"]::placeholder { color: var(--text-muted); }
-  input[type="search"]:focus { border-color: var(--accent); }
+  .search-input::-webkit-search-cancel-button {
+    display: none;
+  }
 
-  .filter-group {
+  .search-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .search-kbd {
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    border-radius: 5px;
+    padding: 1px 6px;
+    line-height: 1.4;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .search-box:focus-within .search-kbd,
+  .search-box.has-value .search-kbd {
+    opacity: 0;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .search-box.has-value .search-clear {
+    display: inline-flex;
+  }
+
+  .search-clear:hover {
+    color: var(--ink);
+    background: var(--surface-subtle);
+  }
+
+  /* Segmented Controls */
+  .filter-controls {
     display: flex;
-    gap: 6px;
+    align-items: center;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
-  .filter-label {
-    font-size: 12px;
-    color: var(--text-muted);
-    display: flex;
+  .segmented {
+    display: inline-flex;
     align-items: center;
-    padding-right: 4px;
+    background: var(--surface-subtle);
+    padding: 3px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    gap: 2px;
   }
 
-  .chip {
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 1px solid var(--border);
-    background: var(--surface2);
-    color: var(--text-muted);
-    font-size: 13px;
+  .seg-btn {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     user-select: none;
+  }
+
+  .seg-btn:hover {
+    color: var(--ink);
+  }
+
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-seg);
+  }
+
+  .seg-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .seg-dot.female { background: var(--female-dot); }
+  .seg-dot.male { background: var(--male-dot); }
+
+  /* Favorites filter toggle */
+  .fav-filter {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.16s ease;
     white-space: nowrap;
   }
 
-  .chip:hover { border-color: var(--accent); color: var(--text); }
-
-  .chip.active-all   { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .chip.active-male  { background: var(--male);   border-color: var(--male);   color: #000; }
-  .chip.active-female{ background: var(--female); border-color: var(--female); color: #000; }
-  .chip.active-young { background: var(--young);  border-color: var(--young);  color: #000; }
-  .chip.active-mature{ background: var(--mature); border-color: var(--mature); color: #000; }
-
-  main {
-    padding: 28px 32px;
+  .fav-filter:hover {
+    color: var(--ink);
+    border-color: var(--border-strong);
   }
 
-  .empty {
-    text-align: center;
-    color: var(--text-muted);
-    padding: 80px 0;
-    font-size: 15px;
-    display: none;
+  .fav-filter.active {
+    border-color: var(--star);
+    color: var(--ink);
+    background: var(--surface);
+    box-shadow: 0 0 0 2px rgba(217, 138, 27, 0.14);
+  }
+
+  .fav-filter.active svg {
+    color: var(--star);
+    fill: var(--star);
+  }
+
+  .fav-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+  }
+
+  .fav-filter.active .fav-count {
+    color: var(--star);
+  }
+
+  /* Live Counter */
+  .count-display {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    padding-left: 4px;
+  }
+
+  .count-display strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ── Main Grid ─────────────────────────────────────────── */
+  main {
+    padding: 16px 0 56px;
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--card-w), 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(282px, 1fr));
+    gap: 14px;
   }
 
+  /* ── Voice Card ────────────────────────────────────────── */
   .card {
+    position: relative;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 16px 14px;
+    border-radius: var(--radius-card);
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
-    cursor: default;
+    gap: 13px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.25s ease;
   }
 
   .card:hover {
-    border-color: #4a4f7a;
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    box-shadow: var(--shadow-card-hover);
   }
 
   .card.playing {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent), 0 8px 24px rgba(108,99,255,0.25);
+    box-shadow: var(--shadow-playing);
+    transform: translateY(-1px);
   }
 
-  .card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .voice-name {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.35;
-    flex: 1;
-    word-break: break-all;
-  }
-
-  .gender-icon {
-    font-size: 18px;
-    flex-shrink: 0;
-    line-height: 1;
-    margin-top: 1px;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .tag {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 10px;
-    font-weight: 500;
-    letter-spacing: 0.3px;
-  }
-
-  .tag-male   { background: rgba(79,195,247,0.15); color: var(--male); border: 1px solid rgba(79,195,247,0.3); }
-  .tag-female { background: rgba(244,143,177,0.15); color: var(--female); border: 1px solid rgba(244,143,177,0.3); }
-  .tag-young  { background: rgba(129,199,132,0.15); color: var(--young); border: 1px solid rgba(129,199,132,0.3); }
-  .tag-mature { background: rgba(255,183,77,0.15);  color: var(--mature); border: 1px solid rgba(255,183,77,0.3); }
-
-  .voice-type-row {
+  .card-head {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 13px;
     min-width: 0;
   }
 
-  .voice-type {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-family: "SF Mono", "Fira Code", monospace;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .copy-btn {
-    flex-shrink: 0;
-    background: none;
-    border: none;
-    padding: 2px 4px;
-    cursor: pointer;
-    color: var(--text-muted);
-    border-radius: 4px;
-    line-height: 1;
-    transition: color 0.15s, background 0.15s;
-  }
-
-  .copy-btn:hover { color: var(--text); background: var(--surface2); }
-  .copy-btn.copied { color: var(--young); }
-
+  /* Tactile circular Play button */
   .play-btn {
-    width: 100%;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 9px;
-    color: var(--text);
-    font-size: 13px;
-    cursor: pointer;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: var(--play-bg);
+    color: var(--play-ink);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    transition: all 0.18s;
-    font-family: inherit;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
   }
 
   .play-btn:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+    background: var(--play-hover-bg);
+    color: var(--play-hover-ink);
+    transform: scale(1.05);
   }
 
-  .play-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+  .play-btn:active {
+    transform: scale(0.96);
   }
 
-  .play-btn svg { flex-shrink: 0; }
+  .play-btn .icon-play {
+    transform: translateX(1px);
+  }
 
-  /* Waveform animation */
-  .wave {
+  .play-btn .icon-stop,
+  .play-btn .icon-spinner {
     display: none;
-    align-items: flex-end;
-    gap: 2px;
-    height: 14px;
   }
-  .wave.show { display: flex; }
-  .wave span {
+
+  .card.loading .play-btn {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .card.loading .play-btn .icon-play { display: none; }
+  .card.loading .play-btn .icon-spinner {
     display: block;
-    width: 3px;
+    animation: spin 0.8s linear infinite;
+  }
+
+  .card.playing .play-btn {
+    background: var(--accent);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .card.playing .play-btn:hover {
+    background: var(--accent);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 6px var(--accent-ring);
+  }
+
+  .card.playing .play-btn .icon-play { display: none; }
+  .card.playing .play-btn .icon-stop { display: block; }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Title & Metadata */
+  .card-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    padding-right: 28px;
+  }
+
+  .voice-name {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+  }
+
+  .ver-tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 18px;
+  }
+
+  .meta-attrs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
+  .meta-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .meta-dot.female { background: var(--female-dot); }
+  .meta-dot.male { background: var(--male-dot); }
+
+  .meta-sep {
+    color: var(--ink-muted);
+    opacity: 0.65;
+  }
+
+  /* Live playback indicator inside meta row */
+  .live-status {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .card.playing .live-status {
+    display: inline-flex;
+  }
+
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 1.5px;
+    height: 11px;
+  }
+
+  .eq-bars span {
+    width: 2px;
+    border-radius: 1px;
     background: currentColor;
-    border-radius: 2px;
-    animation: wavebar 0.8s ease-in-out infinite;
-  }
-  .wave span:nth-child(1) { animation-delay: 0s;    height: 4px; }
-  .wave span:nth-child(2) { animation-delay: 0.1s;  height: 8px; }
-  .wave span:nth-child(3) { animation-delay: 0.2s;  height: 12px; }
-  .wave span:nth-child(4) { animation-delay: 0.3s;  height: 6px; }
-  .wave span:nth-child(5) { animation-delay: 0.15s; height: 10px; }
-
-  @keyframes wavebar {
-    0%, 100% { transform: scaleY(0.4); }
-    50%       { transform: scaleY(1); }
+    transform-origin: bottom;
+    animation: eq 0.85s ease-in-out infinite;
   }
 
-  @media (max-width: 600px) {
-    header { padding: 16px; }
-    main { padding: 16px; }
-    .header-top { flex-wrap: wrap; }
+  .eq-bars span:nth-child(1) { height: 5px;  animation-delay: 0s; }
+  .eq-bars span:nth-child(2) { height: 11px; animation-delay: 0.16s; }
+  .eq-bars span:nth-child(3) { height: 7px;  animation-delay: 0.32s; }
+  .eq-bars span:nth-child(4) { height: 9px;  animation-delay: 0.08s; }
+
+  @keyframes eq {
+    0%, 100% { transform: scaleY(0.32); }
+    50%      { transform: scaleY(1); }
+  }
+
+  /* Favorite Star button */
+  .fav-btn {
+    position: absolute;
+    top: 13px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.48;
+    transition: opacity 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .card:hover .fav-btn,
+  .fav-btn:focus-visible,
+  .fav-btn.is-fav {
+    opacity: 1;
+  }
+
+  .fav-btn:hover {
+    color: var(--ink);
+    background: var(--surface-subtle);
+  }
+
+  .fav-btn.is-fav {
+    color: var(--star);
+  }
+
+  .fav-btn.is-fav svg {
+    fill: currentColor;
+  }
+
+  .fav-btn:active {
+    transform: scale(0.88);
+  }
+
+  /* Copyable Voice ID Bar */
+  .voice-id-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: var(--surface-subtle);
+    cursor: pointer;
+    text-align: left;
+    min-width: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .voice-id-btn:hover {
+    background: var(--surface-subtle-hover);
+    border-color: var(--border);
+  }
+
+  .voice-id-btn.copied {
+    background: var(--success-soft);
+    border-color: rgba(36, 130, 82, 0.22);
+  }
+
+  .voice-id-code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1;
+    letter-spacing: -0.015em;
+    transition: color 0.15s ease;
+  }
+
+  .voice-id-btn:hover .voice-id-code {
+    color: var(--ink);
+  }
+
+  .voice-id-btn.copied .voice-id-code {
+    color: var(--success);
+  }
+
+  .copy-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    color: var(--ink-muted);
+    font-size: 11px;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+
+  .voice-id-btn:hover .copy-indicator {
+    color: var(--ink);
+  }
+
+  .voice-id-btn.copied .copy-indicator {
+    color: var(--success);
+  }
+
+  .copy-indicator .icon-check,
+  .copy-indicator .copied-label {
+    display: none;
+  }
+
+  .voice-id-btn.copied .icon-copy { display: none; }
+  .voice-id-btn.copied .icon-check,
+  .voice-id-btn.copied .copied-label {
+    display: inline;
+  }
+
+  /* Razor-thin bottom progress rail (card-native, zero bottom bar) */
+  .progress-rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--accent-soft);
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.2s ease, height 0.15s ease;
+  }
+
+  .card.playing .progress-rail {
+    opacity: 1;
+  }
+
+  .card.playing .progress-rail:hover {
+    height: 5px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 0 2px 2px 0;
+    pointer-events: none;
+    will-change: width;
+  }
+
+  /* ── Empty State ───────────────────────────────────────── */
+  .empty {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 84px 20px;
+    gap: 12px;
+  }
+
+  .empty.show {
+    display: flex;
+  }
+
+  .empty-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
+  .empty-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .empty-desc {
+    font-size: 13px;
+    color: var(--ink-secondary);
+  }
+
+  .reset-btn {
+    margin-top: 6px;
+    height: 34px;
+    padding: 0 16px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .reset-btn:hover {
+    background: var(--surface-subtle);
+    transform: translateY(-1px);
+  }
+
+  /* ── Footer ────────────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 22px 0 36px;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .kbd-hints {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .kbd-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .kbd-hint kbd {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+  }
+
+  /* ── Toast ─────────────────────────────────────────────── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 14px);
+    background: var(--ink);
+    color: var(--bg);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 200;
+    max-width: calc(100vw - 32px);
+    transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .toast code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    opacity: 0.85;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ── Responsive ────────────────────────────────────────── */
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    .masthead { padding: 20px 0 12px; }
+    .masthead-inner { align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { gap: 12px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 10px; }
+    h1 { font-size: 19px; }
+    .brand-sub { font-size: 12px; }
+    .masthead-actions { margin-left: auto; }
+    .util-btn { height: 34px; font-size: 12.5px; padding: 0 11px; }
+    .util-btn.icon-only { width: 34px; }
+    .search-box { flex: 1 1 100%; max-width: none; }
+    .search-kbd { display: none; }
+    .toolbar-inner { gap: 8px; }
+    .filter-controls { display: contents; }
+    .seg-btn { padding: 0 8px; font-size: 12px; height: 27px; }
+    .fav-filter { height: 34px; padding: 0 10px; font-size: 12px; }
+    .count-display { margin-left: auto; padding-left: 0; }
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+    .kbd-hints { display: none; }
+  }
+
+  @media (min-width: 560px) and (max-width: 760px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-top">
-    <div class="logo">🎙</div>
-    <h1>豆包 TTS 声音库</h1>
-    <div class="count-badge">共 <span id="shown-count">0</span> / <span id="total-count">0</span> 个声音</div>
-  </div>
-  <div class="controls">
-    <div class="search-wrap">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="search" id="search" placeholder="搜索声音名称…" autocomplete="off">
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="9.5" width="2.4" height="5" rx="1.2" fill="currentColor" opacity="0.65"/>
+          <rect x="7.4" y="6" width="2.4" height="12" rx="1.2" fill="var(--accent)"/>
+          <rect x="11.8" y="3.5" width="2.4" height="17" rx="1.2" fill="currentColor"/>
+          <rect x="16.2" y="7.5" width="2.4" height="9" rx="1.2" fill="currentColor" opacity="0.85"/>
+          <rect x="20.6" y="10" width="2.4" height="4" rx="1.2" fill="currentColor" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <h1>豆包 TTS 声音库</h1>
+          <span class="version-pill">v2.0</span>
+        </div>
+        <p class="brand-sub">精选 <span id="hero-total">99</span> 款中文音色 · 即点试听与一键复制 ID</p>
+      </div>
     </div>
 
-    <div class="filter-group">
-      <span class="filter-label">性别</span>
-      <button class="chip active-all" data-filter="gender" data-value="all">全部</button>
-      <button class="chip" data-filter="gender" data-value="male">♂ 男生</button>
-      <button class="chip" data-filter="gender" data-value="female">♀ 女生</button>
-    </div>
-
-    <div class="filter-group">
-      <span class="filter-label">年龄</span>
-      <button class="chip active-all" data-filter="age" data-value="all">全部</button>
-      <button class="chip" data-filter="age" data-value="young">年轻</button>
-      <button class="chip" data-filter="age" data-value="mature">成熟</button>
+    <div class="masthead-actions">
+      <button class="util-btn" id="shuffle-btn" type="button" title="从当前筛选结果中随机试听">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"/>
+          <line x1="4" y1="20" x2="21" y2="3"/>
+          <polyline points="21 16 21 21 16 21"/>
+          <line x1="15" y1="15" x2="21" y2="21"/>
+          <line x1="4" y1="4" x2="9" y2="9"/>
+        </svg>
+        <span>随机试听</span>
+      </button>
+      <button class="util-btn icon-only" id="theme-toggle" type="button" aria-label="切换浅色或深色主题" title="切换主题">
+        <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
 
-<main>
-  <div class="empty" id="empty-msg">没有找到匹配的声音</div>
+<div class="toolbar-sentinel" id="toolbar-sentinel" aria-hidden="true"></div>
+
+<nav class="toolbar" id="toolbar" aria-label="音色筛选与搜索">
+  <div class="wrap toolbar-inner">
+    <div class="search-box" id="search-box">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="search" class="search-input" id="search" placeholder="搜索音色名称或 Voice ID…" autocomplete="off" spellcheck="false" aria-label="搜索音色名称或 Voice ID">
+      <span class="search-kbd" aria-hidden="true">/</span>
+      <button class="search-clear" id="search-clear" type="button" aria-label="清除搜索">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="filter-controls">
+      <div class="segmented" role="group" aria-label="按性别筛选">
+        <button class="seg-btn active" type="button" data-filter="gender" data-value="all" aria-pressed="true">全部性别</button>
+        <button class="seg-btn" type="button" data-filter="gender" data-value="female" aria-pressed="false">
+          <span class="seg-dot female" aria-hidden="true"></span>女声
+        </button>
+        <button class="seg-btn" type="button" data-filter="gender" data-value="male" aria-pressed="false">
+          <span class="seg-dot male" aria-hidden="true"></span>男声
+        </button>
+      </div>
+
+      <div class="segmented" role="group" aria-label="按年龄筛选">
+        <button class="seg-btn active" type="button" data-filter="age" data-value="all" aria-pressed="true">全部年龄</button>
+        <button class="seg-btn" type="button" data-filter="age" data-value="young" aria-pressed="false">年轻</button>
+        <button class="seg-btn" type="button" data-filter="age" data-value="mature" aria-pressed="false">成熟</button>
+      </div>
+
+      <button class="fav-filter" id="fav-filter" type="button" aria-pressed="false" title="仅查看收藏的音色">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        <span>收藏</span>
+        <span class="fav-count" id="fav-count">0</span>
+      </button>
+    </div>
+
+    <div class="count-display" aria-live="polite">
+      <strong id="shown-count">0</strong> / <span id="total-count">0</span>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="empty" id="empty-msg">
+    <div class="empty-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.35-4.35"/>
+      </svg>
+    </div>
+    <div class="empty-title" id="empty-title">没有找到匹配的音色</div>
+    <div class="empty-desc" id="empty-desc">尝试更换关键词或放宽筛选条件</div>
+    <button class="reset-btn" id="reset-filters" type="button">重置筛选</button>
+  </div>
   <div class="grid" id="grid"></div>
 </main>
 
+<footer>
+  <div class="wrap footer-inner">
+    <span>豆包 TTS 声音库 · 覆盖 Uranus 与 Saturn 两个音色系列</span>
+    <div class="kbd-hints">
+      <span class="kbd-hint"><kbd>/</kbd> 搜索</span>
+      <span class="kbd-hint"><kbd>Space</kbd> 播放 / 停止</span>
+      <span class="kbd-hint"><kbd>Esc</kbd> 停止</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="global-audio" preload="none" style="display:none"></audio>
 
 <script>
@@ -470,7 +1273,6 @@ const VOICES = [
   { name: "清新沐沐 2.0", voiceType: "saturn_zh_male_qingxinmumu_cs_tob" },
 ];
 
-// Keyword-based age classification
 const YOUNG_KEYWORDS = [
   "少年","弟弟","童声","萌娃","少儿","小哥","学长","学妹","青年","儿童","妹妹","萌仔",
   "爽朗","反卷","清爽","活力","快乐","清新","可爱","甜美","清澈","天才","开朗","邻家",
@@ -500,183 +1302,531 @@ function classifyAge(name) {
   for (const kw of MATURE_KEYWORDS) {
     if (name.includes(kw)) return "mature";
   }
-  return "young"; // default
+  return "young";
+}
+
+function splitName(name) {
+  const m = name.match(/^(.*?)\s+(2\.0)$/);
+  if (m) return { displayName: m[1], version: m[2] };
+  return { displayName: name, version: "" };
 }
 
 function getFilename(name, voiceType) {
-  return `./voice-samples/${name}_${voiceType}.mp3`;
+  return `./voice-samples/${encodeURIComponent(`${name}_${voiceType}.mp3`)}`;
 }
 
-// Enrich data
-const data = VOICES.map(v => ({
-  ...v,
-  gender: classifyGender(v.voiceType),
-  age: classifyAge(v.name),
-  file: getFilename(v.name, v.voiceType),
-}));
+function formatTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const s = Math.floor(sec);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+const data = VOICES.map(v => {
+  const parts = splitName(v.name);
+  return {
+    ...v,
+    displayName: parts.displayName,
+    version: parts.version,
+    gender: classifyGender(v.voiceType),
+    age: classifyAge(v.name),
+    file: getFilename(v.name, v.voiceType),
+  };
+});
+
+// Persistent favorites
+const FAV_KEY = "doubao-tts-favorites";
+function loadFavorites() {
+  try {
+    const raw = localStorage.getItem(FAV_KEY);
+    return new Set(raw ? JSON.parse(raw) : []);
+  } catch {
+    return new Set();
+  }
+}
+function saveFavorites() {
+  try {
+    localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+  } catch {}
+}
 
 // State
+let favorites = loadFavorites();
 let filterGender = "all";
 let filterAge = "all";
+let onlyFavorites = false;
 let searchText = "";
+let filteredData = data;
 let playingVoiceType = null;
-let cardMap = {}; // voiceType -> card element
+let loadingVoiceType = null;
+let lastPlayedVoice = null;
+let playRequestId = 0;
+let rafId = null;
+let toastTimer = null;
+let cardMap = new Map();
 
+// DOM references
 const grid = document.getElementById("grid");
 const audio = document.getElementById("global-audio");
 const shownCount = document.getElementById("shown-count");
 const totalCount = document.getElementById("total-count");
+const heroTotal = document.getElementById("hero-total");
 const emptyMsg = document.getElementById("empty-msg");
+const emptyTitle = document.getElementById("empty-title");
+const emptyDesc = document.getElementById("empty-desc");
+const searchInput = document.getElementById("search");
+const searchBox = document.getElementById("search-box");
+const searchClear = document.getElementById("search-clear");
+const favFilterBtn = document.getElementById("fav-filter");
+const favCountEl = document.getElementById("fav-count");
+const shuffleBtn = document.getElementById("shuffle-btn");
+const resetFiltersBtn = document.getElementById("reset-filters");
+const themeToggle = document.getElementById("theme-toggle");
+const toolbar = document.getElementById("toolbar");
+const toastEl = document.getElementById("toast");
 
 totalCount.textContent = data.length;
+heroTotal.textContent = data.length;
 
-function makeCard(v) {
-  const card = document.createElement("div");
+function updateFavCount() {
+  favCountEl.textContent = favorites.size;
+}
+
+function showToast(html) {
+  toastEl.innerHTML = html;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove("show");
+  }, 1900);
+}
+
+// Sticky toolbar hairline observer
+if ("IntersectionObserver" in window) {
+  const sentinel = document.getElementById("toolbar-sentinel");
+  new IntersectionObserver(
+    entries => toolbar.classList.toggle("stuck", !entries[0].isIntersecting),
+    { threshold: [0] }
+  ).observe(sentinel);
+}
+
+// Theme toggle
+themeToggle.addEventListener("click", () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const next = isDark ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("doubao-tts-theme", next); } catch {}
+});
+
+function createCard(v) {
+  const card = document.createElement("article");
   card.className = "card";
   card.dataset.voiceType = v.voiceType;
 
-  const genderIcon = v.gender === "female" ? "♀" : "♂";
-  const genderClass = v.gender === "female" ? "tag-female" : "tag-male";
-  const genderLabel = v.gender === "female" ? "女生" : "男生";
-  const ageClass = v.age === "young" ? "tag-young" : "tag-mature";
+  const isFemale = v.gender === "female";
+  const genderLabel = isFemale ? "女声" : "男声";
   const ageLabel = v.age === "young" ? "年轻" : "成熟";
+  const isFav = favorites.has(v.voiceType);
 
   card.innerHTML = `
-    <div class="card-top">
-      <div class="voice-name">${v.name}</div>
-      <div class="gender-icon" style="color:${v.gender === 'female' ? 'var(--female)' : 'var(--male)'}">${genderIcon}</div>
-    </div>
-    <div class="tags">
-      <span class="tag ${genderClass}">${genderLabel}</span>
-      <span class="tag ${ageClass}">${ageLabel}</span>
-    </div>
-    <div class="voice-type-row">
-      <div class="voice-type" title="${v.voiceType}">${v.voiceType}</div>
-      <button class="copy-btn" data-copy="${v.voiceType}" title="复制">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    <div class="card-head">
+      <button class="play-btn" type="button" aria-label="试听 ${v.name}">
+        <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 4.75a1.25 1.25 0 0 1 1.9-1.07l11.5 7.25a1.25 1.25 0 0 1 0 2.14l-11.5 7.25A1.25 1.25 0 0 1 6 19.25V4.75z"/>
+        </svg>
+        <svg class="icon-stop" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="4" y="4" width="16" height="16" rx="3.2"/>
+        </svg>
+        <svg class="icon-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M21 12a9 9 0 1 1-6.22-8.56"/>
+        </svg>
+      </button>
+
+      <div class="card-info">
+        <div class="name-row">
+          <h2 class="voice-name" title="${v.name}">${v.displayName}</h2>
+          ${v.version ? `<span class="ver-tag">${v.version}</span>` : ""}
+        </div>
+        <div class="meta-row">
+          <div class="meta-attrs">
+            <span class="meta-dot ${isFemale ? "female" : "male"}" aria-hidden="true"></span>
+            <span>${genderLabel}</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>${ageLabel}</span>
+          </div>
+          <div class="live-status" aria-hidden="true">
+            <span class="eq-bars"><span></span><span></span><span></span><span></span></span>
+            <span class="time-text">0:00</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="fav-btn ${isFav ? "is-fav" : ""}" type="button" aria-label="${isFav ? "取消收藏" : "收藏"} ${v.name}" aria-pressed="${isFav}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
       </button>
     </div>
-    <button class="play-btn" data-voice-type="${v.voiceType}">
-      <svg class="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
-      <div class="wave"><span></span><span></span><span></span><span></span><span></span></div>
-      <span class="btn-label">播放</span>
+
+    <button class="voice-id-btn" type="button" data-copy="${v.voiceType}" title="点击复制 ${v.voiceType}">
+      <code class="voice-id-code">${v.voiceType}</code>
+      <span class="copy-indicator">
+        <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span class="copied-label">已复制</span>
+      </span>
     </button>
+
+    <div class="progress-rail" role="slider" aria-label="播放进度" tabindex="-1">
+      <div class="progress-fill"></div>
+    </div>
   `;
 
-  const btn = card.querySelector(".play-btn");
-  btn.addEventListener("click", () => playVoice(v, card, btn));
-  cardMap[v.voiceType] = { card, btn };
+  const playBtn = card.querySelector(".play-btn");
+  const favBtn = card.querySelector(".fav-btn");
+  const idBtn = card.querySelector(".voice-id-btn");
+  const rail = card.querySelector(".progress-rail");
+  const fill = card.querySelector(".progress-fill");
+  const timeText = card.querySelector(".time-text");
+
+  playBtn.addEventListener("click", () => togglePlay(v));
+  favBtn.addEventListener("click", () => toggleFavorite(v, favBtn));
+  idBtn.addEventListener("click", () => copyVoiceId(v.voiceType, idBtn));
+  rail.addEventListener("click", e => {
+    if (playingVoiceType !== v.voiceType || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const rect = rail.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    audio.currentTime = ratio * audio.duration;
+    updateProgressUI();
+  });
+
+  cardMap.set(v.voiceType, { card, playBtn, fill, timeText });
   return card;
 }
 
-function playVoice(v, card, btn) {
-  if (playingVoiceType === v.voiceType) {
-    if (audio.paused) {
-      audio.play();
-    } else {
-      audio.pause();
-      setCardStopped(v.voiceType);
-      return;
-    }
+// Progress animation loop
+function updateProgressUI() {
+  if (!playingVoiceType) return;
+  const entry = cardMap.get(playingVoiceType);
+  if (!entry) return;
+  const dur = audio.duration;
+  const cur = audio.currentTime;
+  if (Number.isFinite(dur) && dur > 0) {
+    const pct = Math.min(100, (cur / dur) * 100);
+    entry.fill.style.width = `${pct}%`;
+    entry.timeText.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
   } else {
-    if (playingVoiceType) setCardStopped(playingVoiceType);
-    playingVoiceType = v.voiceType;
-    audio.src = v.file;
-    audio.play().catch(() => {});
+    entry.timeText.textContent = formatTime(cur);
   }
-  setCardPlaying(v.voiceType);
 }
 
-function setCardPlaying(vt) {
-  const el = cardMap[vt];
-  if (!el) return;
-  el.card.classList.add("playing");
-  el.btn.classList.add("active");
-  el.btn.querySelector(".play-icon").style.display = "none";
-  el.btn.querySelector(".wave").classList.add("show");
-  el.btn.querySelector(".btn-label").textContent = "停止";
+function startProgressLoop() {
+  cancelAnimationFrame(rafId);
+  const tick = () => {
+    if (!playingVoiceType || audio.paused) return;
+    updateProgressUI();
+    rafId = requestAnimationFrame(tick);
+  };
+  rafId = requestAnimationFrame(tick);
 }
 
-function setCardStopped(vt) {
-  const el = cardMap[vt];
-  if (!el) return;
-  el.card.classList.remove("playing");
-  el.btn.classList.remove("active");
-  el.btn.querySelector(".play-icon").style.display = "";
-  el.btn.querySelector(".wave").classList.remove("show");
-  el.btn.querySelector(".btn-label").textContent = "播放";
+function stopProgressLoop() {
+  cancelAnimationFrame(rafId);
+  rafId = null;
+}
+
+function clearCardVisualState(vt) {
+  if (!vt) return;
+  const entry = cardMap.get(vt);
+  if (!entry) return;
+  entry.card.classList.remove("playing", "loading");
+  entry.fill.style.width = "0%";
+  entry.timeText.textContent = "0:00";
+  const v = data.find(item => item.voiceType === vt);
+  if (v) entry.playBtn.setAttribute("aria-label", `试听 ${v.name}`);
+}
+
+function applyCardLoading(vt) {
+  const entry = cardMap.get(vt);
+  if (!entry) return;
+  entry.card.classList.remove("playing");
+  entry.card.classList.add("loading");
+}
+
+function applyCardPlaying(vt) {
+  const entry = cardMap.get(vt);
+  if (!entry) return;
+  entry.card.classList.remove("loading");
+  entry.card.classList.add("playing");
+  const v = data.find(item => item.voiceType === vt);
+  if (v) entry.playBtn.setAttribute("aria-label", `停止 ${v.name}`);
+  updateProgressUI();
+}
+
+function stopPlayback() {
+  playRequestId++;
+  stopProgressLoop();
+  audio.pause();
+  audio.currentTime = 0;
+  clearCardVisualState(playingVoiceType);
+  clearCardVisualState(loadingVoiceType);
+  playingVoiceType = null;
+  loadingVoiceType = null;
+}
+
+function togglePlay(v) {
+  if (playingVoiceType === v.voiceType || loadingVoiceType === v.voiceType) {
+    stopPlayback();
+    return;
+  }
+
+  stopPlayback();
+  const reqId = ++playRequestId;
+  loadingVoiceType = v.voiceType;
+  lastPlayedVoice = v;
+  applyCardLoading(v.voiceType);
+
+  audio.src = v.file;
+  const playPromise = audio.play();
+  if (playPromise !== undefined) {
+    playPromise
+      .then(() => {
+        if (reqId !== playRequestId) return;
+        loadingVoiceType = null;
+        playingVoiceType = v.voiceType;
+        applyCardPlaying(v.voiceType);
+        startProgressLoop();
+      })
+      .catch(err => {
+        if (reqId !== playRequestId) return;
+        if (err && err.name === "AbortError") return;
+        clearCardVisualState(v.voiceType);
+        loadingVoiceType = null;
+        playingVoiceType = null;
+        showToast("音频加载失败，请稍后重试");
+      });
+  }
 }
 
 audio.addEventListener("ended", () => {
-  if (playingVoiceType) setCardStopped(playingVoiceType);
+  stopProgressLoop();
+  clearCardVisualState(playingVoiceType);
   playingVoiceType = null;
 });
 
+audio.addEventListener("loadedmetadata", updateProgressUI);
+
+// Copy Voice ID
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject();
+    } catch (e) {
+      reject(e);
+    } finally {
+      document.body.removeChild(ta);
+    }
+  });
+}
+
+function copyVoiceId(text, btn) {
+  copyText(text).then(() => {
+    btn.classList.add("copied");
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => btn.classList.remove("copied"), 1600);
+    showToast(`已复制 <code>${text}</code>`);
+  }).catch(() => {
+    showToast("复制失败，请手动选中复制");
+  });
+}
+
+// Favorites
+function toggleFavorite(v, btn) {
+  const willFav = !favorites.has(v.voiceType);
+  if (willFav) {
+    favorites.add(v.voiceType);
+  } else {
+    favorites.delete(v.voiceType);
+  }
+  saveFavorites();
+  updateFavCount();
+  btn.classList.toggle("is-fav", willFav);
+  btn.setAttribute("aria-pressed", String(willFav));
+  btn.setAttribute("aria-label", `${willFav ? "取消收藏" : "收藏"} ${v.name}`);
+
+  if (onlyFavorites && !willFav) {
+    render();
+  }
+}
+
+// Render grid
 function render() {
   const q = searchText.trim().toLowerCase();
-  grid.innerHTML = "";
-  cardMap = {};
-
-  const filtered = data.filter(v => {
+  filteredData = data.filter(v => {
     if (filterGender !== "all" && v.gender !== filterGender) return false;
     if (filterAge !== "all" && v.age !== filterAge) return false;
+    if (onlyFavorites && !favorites.has(v.voiceType)) return false;
     if (q && !v.name.toLowerCase().includes(q) && !v.voiceType.toLowerCase().includes(q)) return false;
     return true;
   });
 
-  shownCount.textContent = filtered.length;
-  emptyMsg.style.display = filtered.length === 0 ? "block" : "none";
+  shownCount.textContent = filteredData.length;
+  grid.innerHTML = "";
+  cardMap.clear();
 
-  filtered.forEach(v => grid.appendChild(makeCard(v)));
+  if (filteredData.length === 0) {
+    if (onlyFavorites && favorites.size === 0) {
+      emptyTitle.textContent = "还没有收藏任何音色";
+      emptyDesc.textContent = "点击音色卡片右上角的星标，即可收集常用音色";
+    } else {
+      emptyTitle.textContent = "没有找到匹配的音色";
+      emptyDesc.textContent = "尝试更换关键词或重置筛选条件";
+    }
+    emptyMsg.classList.add("show");
+    return;
+  }
 
-  // Restore playing state if card visible
-  if (playingVoiceType && cardMap[playingVoiceType] && !audio.paused) {
-    setCardPlaying(playingVoiceType);
+  emptyMsg.classList.remove("show");
+  const frag = document.createDocumentFragment();
+  for (const v of filteredData) {
+    frag.appendChild(createCard(v));
+  }
+  grid.appendChild(frag);
+
+  if (playingVoiceType && cardMap.has(playingVoiceType) && !audio.paused) {
+    applyCardPlaying(playingVoiceType);
+  } else if (loadingVoiceType && cardMap.has(loadingVoiceType)) {
+    applyCardLoading(loadingVoiceType);
   }
 }
 
-// Chip filter logic
-document.querySelectorAll(".chip").forEach(chip => {
-  chip.addEventListener("click", () => {
-    const filter = chip.dataset.filter;
-    const value = chip.dataset.value;
+// Filter handlers
+document.querySelectorAll(".seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter;
+    const value = btn.dataset.value;
 
-    document.querySelectorAll(`.chip[data-filter="${filter}"]`).forEach(c => {
-      c.className = "chip";
+    document.querySelectorAll(`.seg-btn[data-filter="${filter}"]`).forEach(other => {
+      const isCurrent = other === btn;
+      other.classList.toggle("active", isCurrent);
+      other.setAttribute("aria-pressed", String(isCurrent));
     });
 
-    if (filter === "gender") {
-      filterGender = value;
-      chip.classList.add(value === "all" ? "active-all" : value === "male" ? "active-male" : "active-female");
-    } else {
-      filterAge = value;
-      chip.classList.add(value === "all" ? "active-all" : value === "young" ? "active-young" : "active-mature");
-    }
-
+    if (filter === "gender") filterGender = value;
+    else filterAge = value;
     render();
   });
 });
 
-document.getElementById("search").addEventListener("input", e => {
-  searchText = e.target.value;
+favFilterBtn.addEventListener("click", () => {
+  onlyFavorites = !onlyFavorites;
+  favFilterBtn.classList.toggle("active", onlyFavorites);
+  favFilterBtn.setAttribute("aria-pressed", String(onlyFavorites));
   render();
 });
 
-render();
+function syncSearchState() {
+  searchBox.classList.toggle("has-value", searchInput.value.length > 0);
+}
 
-grid.addEventListener("click", e => {
-  const btn = e.target.closest(".copy-btn");
-  if (!btn) return;
-  const text = btn.dataset.copy;
-  navigator.clipboard.writeText(text).then(() => {
-    btn.classList.add("copied");
-    btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
-    setTimeout(() => {
-      btn.classList.remove("copied");
-      btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-    }, 1500);
-  });
+searchInput.addEventListener("input", e => {
+  searchText = e.target.value;
+  syncSearchState();
+  render();
 });
+
+searchClear.addEventListener("click", () => {
+  searchInput.value = "";
+  searchText = "";
+  syncSearchState();
+  render();
+  searchInput.focus();
+});
+
+resetFiltersBtn.addEventListener("click", () => {
+  filterGender = "all";
+  filterAge = "all";
+  onlyFavorites = false;
+  searchText = "";
+  searchInput.value = "";
+  syncSearchState();
+
+  document.querySelectorAll(".seg-btn").forEach(b => {
+    const isAll = b.dataset.value === "all";
+    b.classList.toggle("active", isAll);
+    b.setAttribute("aria-pressed", String(isAll));
+  });
+  favFilterBtn.classList.remove("active");
+  favFilterBtn.setAttribute("aria-pressed", "false");
+  render();
+});
+
+// Random audition from current filtered list
+shuffleBtn.addEventListener("click", () => {
+  if (filteredData.length === 0) {
+    showToast("当前筛选列表为空");
+    return;
+  }
+  const pool = filteredData.length > 1
+    ? filteredData.filter(v => v.voiceType !== playingVoiceType)
+    : filteredData;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  togglePlay(pick);
+  const entry = cardMap.get(pick.voiceType);
+  if (entry) {
+    entry.card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  showToast(`正在随机试听 · ${pick.name}`);
+});
+
+// Keyboard shortcuts
+document.addEventListener("keydown", e => {
+  const tag = document.activeElement?.tagName;
+  const typing = tag === "INPUT" || tag === "TEXTAREA";
+
+  if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  } else if (e.key === "Escape") {
+    if (typing && searchInput.value) {
+      searchInput.value = "";
+      searchText = "";
+      syncSearchState();
+      render();
+    } else if (typing) {
+      searchInput.blur();
+    } else if (playingVoiceType || loadingVoiceType) {
+      stopPlayback();
+    }
+  } else if (e.code === "Space" && !typing && tag !== "BUTTON") {
+    e.preventDefault();
+    if (playingVoiceType || loadingVoiceType) {
+      stopPlayback();
+    } else if (lastPlayedVoice) {
+      togglePlay(lastPlayedVoice);
+    } else if (filteredData.length > 0) {
+      togglePlay(filteredData[0]);
+    }
+  }
+});
+
+// Init
+updateFavCount();
+render();
 </script>
 </body>
 </html>
