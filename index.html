@@ -134,33 +134,9 @@
 
   .masthead-inner {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 20px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-  }
-
-  .brand-mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: var(--ink);
-    color: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: var(--shadow-sm);
-    transition: background-color 0.25s ease, transform 0.2s ease;
-  }
-
-  .brand-mark:hover {
-    transform: translateY(-1px);
   }
 
   .brand-text {
@@ -169,30 +145,12 @@
     gap: 3px;
   }
 
-  .brand-title-row {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
   h1 {
     font-family: var(--font-display);
     font-size: 22px;
     font-weight: 650;
     letter-spacing: -0.025em;
     line-height: 1.2;
-  }
-
-  .version-pill {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 2px 7px;
-    border-radius: 999px;
-    line-height: 1.4;
   }
 
   .brand-sub {
@@ -325,28 +283,6 @@
     outline: none;
     border-color: var(--border-strong);
     box-shadow: 0 0 0 3px var(--accent-soft);
-  }
-
-  .search-kbd {
-    position: absolute;
-    right: 9px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-muted);
-    border: 1px solid var(--border);
-    background: var(--surface-subtle);
-    border-radius: 5px;
-    padding: 1px 6px;
-    line-height: 1.4;
-    pointer-events: none;
-    transition: opacity 0.15s ease;
-  }
-
-  .search-box:focus-within .search-kbd,
-  .search-box.has-value .search-kbd {
-    opacity: 0;
   }
 
   .search-clear {
@@ -778,11 +714,6 @@
     border-color: var(--border);
   }
 
-  .voice-id-btn.copied {
-    background: var(--success-soft);
-    border-color: rgba(36, 130, 82, 0.22);
-  }
-
   .voice-id-code {
     font-family: var(--font-mono);
     font-size: 11px;
@@ -800,18 +731,11 @@
     color: var(--ink);
   }
 
-  .voice-id-btn.copied .voice-id-code {
-    color: var(--success);
-  }
-
   .copy-indicator {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
     flex-shrink: 0;
     color: var(--ink-muted);
-    font-size: 11px;
-    font-weight: 500;
     transition: color 0.15s ease;
   }
 
@@ -823,16 +747,12 @@
     color: var(--success);
   }
 
-  .copy-indicator .icon-check,
-  .copy-indicator .copied-label {
+  .copy-indicator .icon-check {
     display: none;
   }
 
   .voice-id-btn.copied .icon-copy { display: none; }
-  .voice-id-btn.copied .icon-check,
-  .voice-id-btn.copied .copied-label {
-    display: inline;
-  }
+  .voice-id-btn.copied .icon-check { display: inline; }
 
   /* Razor-thin bottom progress rail (card-native, zero bottom bar) */
   .progress-rail {
@@ -1004,16 +924,13 @@
   @media (max-width: 760px) {
     .wrap { padding: 0 16px; }
     .masthead { padding: 20px 0 12px; }
-    .masthead-inner { align-items: center; flex-wrap: wrap; gap: 12px; }
-    .brand { gap: 12px; }
-    .brand-mark { width: 38px; height: 38px; border-radius: 10px; }
+    .masthead-inner { align-items: center; flex-wrap: nowrap; gap: 12px; }
     h1 { font-size: 19px; }
     .brand-sub { font-size: 12px; }
     .masthead-actions { margin-left: auto; }
     .util-btn { height: 34px; font-size: 12.5px; padding: 0 11px; }
     .util-btn.icon-only { width: 34px; }
     .search-box { flex: 1 1 100%; max-width: none; }
-    .search-kbd { display: none; }
     .toolbar-inner { gap: 8px; }
     .filter-controls { display: contents; }
     .seg-btn { padding: 0 8px; font-size: 12px; height: 27px; }
@@ -1040,36 +957,12 @@
 
 <header class="masthead">
   <div class="wrap masthead-inner">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="9.5" width="2.4" height="5" rx="1.2" fill="currentColor" opacity="0.65"/>
-          <rect x="7.4" y="6" width="2.4" height="12" rx="1.2" fill="var(--accent)"/>
-          <rect x="11.8" y="3.5" width="2.4" height="17" rx="1.2" fill="currentColor"/>
-          <rect x="16.2" y="7.5" width="2.4" height="9" rx="1.2" fill="currentColor" opacity="0.85"/>
-          <rect x="20.6" y="10" width="2.4" height="4" rx="1.2" fill="currentColor" opacity="0.5"/>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <div class="brand-title-row">
-          <h1>豆包 TTS 声音库</h1>
-          <span class="version-pill">v2.0</span>
-        </div>
-        <p class="brand-sub">精选 <span id="hero-total">99</span> 款中文音色 · 即点试听与一键复制 ID</p>
-      </div>
+    <div class="brand-text">
+      <h1>豆包 TTS 声音库</h1>
+      <p class="brand-sub">精选 <span id="hero-total">99</span> 款中文音色 · 即点试听与一键复制 ID</p>
     </div>
 
     <div class="masthead-actions">
-      <button class="util-btn" id="shuffle-btn" type="button" title="从当前筛选结果中随机试听">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="16 3 21 3 21 8"/>
-          <line x1="4" y1="20" x2="21" y2="3"/>
-          <polyline points="21 16 21 21 16 21"/>
-          <line x1="15" y1="15" x2="21" y2="21"/>
-          <line x1="4" y1="4" x2="9" y2="9"/>
-        </svg>
-        <span>随机试听</span>
-      </button>
       <button class="util-btn icon-only" id="theme-toggle" type="button" aria-label="切换浅色或深色主题" title="切换主题">
         <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -1100,7 +993,6 @@
         <path d="m21 21-4.35-4.35"/>
       </svg>
       <input type="search" class="search-input" id="search" placeholder="搜索音色名称或 Voice ID…" autocomplete="off" spellcheck="false" aria-label="搜索音色名称或 Voice ID">
-      <span class="search-kbd" aria-hidden="true">/</span>
       <button class="search-clear" id="search-clear" type="button" aria-label="清除搜索">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"/>
@@ -1378,7 +1270,6 @@ const searchBox = document.getElementById("search-box");
 const searchClear = document.getElementById("search-clear");
 const favFilterBtn = document.getElementById("fav-filter");
 const favCountEl = document.getElementById("fav-count");
-const shuffleBtn = document.getElementById("shuffle-btn");
 const resetFiltersBtn = document.getElementById("reset-filters");
 const themeToggle = document.getElementById("theme-toggle");
 const toolbar = document.getElementById("toolbar");
@@ -1477,7 +1368,6 @@ function createCard(v) {
         <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"/>
         </svg>
-        <span class="copied-label">已复制</span>
       </span>
     </button>
 
@@ -1646,8 +1536,7 @@ function copyVoiceId(text, btn) {
   copyText(text).then(() => {
     btn.classList.add("copied");
     clearTimeout(btn._copyTimer);
-    btn._copyTimer = setTimeout(() => btn.classList.remove("copied"), 1600);
-    showToast(`已复制 <code>${text}</code>`);
+    btn._copyTimer = setTimeout(() => btn.classList.remove("copied"), 1500);
   }).catch(() => {
     showToast("复制失败，请手动选中复制");
   });
@@ -1772,24 +1661,6 @@ resetFiltersBtn.addEventListener("click", () => {
   favFilterBtn.classList.remove("active");
   favFilterBtn.setAttribute("aria-pressed", "false");
   render();
-});
-
-// Random audition from current filtered list
-shuffleBtn.addEventListener("click", () => {
-  if (filteredData.length === 0) {
-    showToast("当前筛选列表为空");
-    return;
-  }
-  const pool = filteredData.length > 1
-    ? filteredData.filter(v => v.voiceType !== playingVoiceType)
-    : filteredData;
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  togglePlay(pick);
-  const entry = cardMap.get(pick.voiceType);
-  if (entry) {
-    entry.card.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-  showToast(`正在随机试听 · ${pick.name}`);
 });
 
 // Keyboard shortcuts
